@@ -73,12 +73,12 @@ Once Nix in installed, a simple `nix develop` brings an environment with all the
 This is all good, but nothing better than concrete examples on how this setup has helped me so far:
 
 ### No more "works in my machine"
-Contributors to the projects that use Nix, despite running different ditrubutions or operating systems have a consistent developer environment that very rarely breaks
+Contributors to the projects that use Nix, despite running different ditrubutions or operating systems have a consistent developer environment that very rarely breaks.
 
 ### Bisecting changes becomes easier
 Since the package manager and build system are closely related, bisecting for changes can be a bit easier than what you might be used to. As a real example, the BPF code of one of my projects loaded fine in my kernel if compiled with clang 19 but wasn't accepted if clang 21 was in use.
 
-The code to select a different clang/LLVM version wasn't more than 10 lines of code, and after not too long it was clear that it was [the ISA v3 for BPF becoming a default](https://github.com/llvm/llvm-project/commit/7852ebc088b925ef1c1940cbd56a93d9f8e3e330) which tripped some older kernels/
+The code to select a different clang/LLVM version wasn't more than 10 lines of code, and after not too long it was clear that it was [the ISA v3 for BPF becoming a default](https://github.com/llvm/llvm-project/commit/7852ebc088b925ef1c1940cbd56a93d9f8e3e330) which tripped some older kernels.
 
 ### Better defaults
 One of the projects I use that's written in C++ crashed in production but only under Nix. This is due to a more strict security policy than other software packagers and the usage of `-DD_FORTIFY_SOURCE=2` by default. The undefined behaviour that would have been incredibly tricky to spot, and maybe even caused data corruption, was a clear crash thanks to this flag. This issue was shared upstream and the fix was rolled out some months ago.
